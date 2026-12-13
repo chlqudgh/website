@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>오늘의 급식 · 전국 고등학교 급식과 알레르기 확인</title>
+<meta name="description" content="전국 고등학교 2,525곳의 점심·저녁 식단과 알레르기 유발 식품을 한눈에 확인하세요. 내 알레르기를 설정하면 위험한 메뉴를 바로 표시해 드립니다." />
+<meta name="theme-color" content="#f5f6f1" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="오늘의 급식" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="오늘의 급식 · 전국 고등학교 급식과 알레르기 확인" />
+<meta property="og:description" content="전국 고등학교 2,525곳의 점심·저녁 식단과 알레르기 유발 식품을 한눈에 확인하세요." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="오늘의 급식 · 전국 고등학교 급식과 알레르기 확인" />
+<meta name="twitter:description" content="전국 고등학교 2,525곳의 점심·저녁 식단과 알레르기 유발 식품을 한눈에 확인하세요." />
+<link rel="manifest" href="./manifest.json" />
+<link rel="apple-touch-icon" href="./icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="오늘의 급식" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314653f'/%3E%3Cg transform='translate(16 16) scale(1.06) translate(-12 -11.4)' fill='none' stroke='%23f4f6f0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='6.4' r='3'/%3E%3Cpath d='M12 1.9v1.1M6.9 6.4h1.1M16 6.4h1.1M8.4 2.8l.8.8M15.6 2.8l-.8.8'/%3E%3Cpath d='M4.4 14.8h15.2M6.2 14.8c0 3.7 2.6 6.2 5.8 6.2s5.8-2.5 5.8-6.2'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://open.neis.go.kr" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./style.css?v=20261211m" />
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="topbar">
+  <div class="shell topbar__in">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.4" r="3"/><path d="M12 1.9v1.1M6.9 6.4h1.1M16 6.4h1.1M8.4 2.8l.8.8M15.6 2.8l-.8.8"/><path d="M4.4 14.8h15.2M6.2 14.8c0 3.7 2.6 6.2 5.8 6.2s5.8-2.5 5.8-6.2"/></svg>
+      </span>
+      <span class="brand__text">오늘의 급식<em>전국 고등학교</em></span>
+    </div>
+    <button class="school-btn" id="schoolBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="schoolSheet">
+      <span class="school-btn__label">우리 학교</span>
+      <strong id="schoolName">오상고등학교</strong>
+      <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="shell layout" id="main" tabindex="-1">
+  <section class="main-col" aria-label="급식 식단">
+    <div class="mealtype" id="mealTypeSeg" role="group" aria-label="식사 구분">
+      <button type="button" class="mealtype__btn" data-meal="2" aria-pressed="true">점심</button>
+      <button type="button" class="mealtype__btn" data-meal="3" aria-pressed="false">저녁</button>
+    </div>
+    <div class="datebar">
+      <button class="icon-btn" id="prevWeek" type="button" aria-label="이전 주">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="week" id="week" role="group" aria-label="요일별 식단 선택"></div>
+      <button class="icon-btn" id="nextWeek" type="button" aria-label="다음 주">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <div class="today-jump" id="todayJump" hidden>
+      <button type="button" class="today-btn" id="todayBtn">오늘 급식 보기</button>
+    </div>
+
+    <div class="datepick">
+      <label for="datePick">다른 날짜 보기</label>
+      <input type="date" id="datePick" />
+    </div>
+
+    <article class="meal-card" id="mealCard" aria-live="polite"></article>
+
+    <div class="weekview-bar">
+      <button type="button" class="weekview-toggle" id="weekToggle" aria-expanded="false" aria-controls="weekView">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        이번 주 한눈에 보기
+        <span class="weekview-toggle__badge" id="wkBadge" hidden></span>
+      </button>
+      <button type="button" class="share-btn" id="shareBtn">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M6 11.5l-1 1a2.1 2.1 0 01-3-3l2-2M10 4.5l1-1a2.1 2.1 0 013 3l-2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        이 식단 링크 복사
+      </button>
+      <button type="button" class="share-btn" id="printBtn">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6V2.5h7V6M4.5 12H3V6.5h10V12h-1.5M4.5 9.5h7v4h-7v-4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        인쇄
+      </button>
+      <span class="share-note" id="shareNote" role="status" aria-live="polite"></span>
+    </div>
+
+    <section class="weekview" id="weekView" aria-labelledby="weekViewTitle" hidden>
+      <h2 class="weekview__title" id="weekViewTitle">이번 주 급식 한눈에</h2>
+      <ul class="weekview__list" id="weekList"></ul>
+      <p class="weekview__sum" id="weekSum"></p>
+    </section>
+
+    <p class="data-note" id="dataNote"></p>
+
+    <p class="source-note">
+      식단과 알레르기 정보는 <a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&infSeq=1" target="_blank" rel="noopener noreferrer">나이스 교육정보 개방 포털</a>에 학교가 등록한 점심(중식)·저녁(석식) 식단 기준입니다. 실제 제공 메뉴나 원재료는 학교 사정에 따라 달라질 수 있어요.
+    </p>
+    <p class="source-note">
+      열량 구성 비율은 탄수화물·단백질 1g당 4kcal, 지방 1g당 9kcal로 계산했고, 적정 범위는 <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=166197223" target="_blank" rel="noopener noreferrer">학교급식법 시행규칙 별표 3 영양관리기준</a>(탄수화물 50~65%, 단백질 10~20%, 지방 15~30%)과 비교했습니다.
+    </p>
+  </section>
+
+  <aside class="side-col">
+    <section class="panel" id="allergyPanel" aria-labelledby="allergyTitle">
+      <div class="panel__head">
+        <h2 id="allergyTitle">내 알레르기</h2>
+        <button class="text-btn" id="clearAllergy" type="button">초기화</button>
+      </div>
+      <p class="panel__desc">해당하는 항목을 선택하면 식단에서 위험한 메뉴를 표시해 드려요.</p>
+      <div class="chips" id="allergyChips"></div>
+      <div class="switch-row" id="safeRow" hidden>
+        <span class="switch-row__label">위험한 메뉴만 모아 보기</span>
+        <button type="button" class="switch" id="safeToggle" role="switch" aria-checked="false" aria-label="위험한 메뉴만 모아 보기"><span class="switch__knob"></span></button>
+      </div>
+      <p class="panel__foot">선택한 내용은 이 브라우저에만 저장되고 서버로 전송되지 않습니다.</p>
+    </section>
+
+    <section class="panel panel--quiet">
+      <h2>확인할 때 알아두세요</h2>
+      <ul class="tips">
+        <li>알레르기 번호는 식단에 표기된 원재료 기준이라, 같은 메뉴라도 조리 방식에 따라 달라질 수 있습니다.</li>
+        <li><b>정보 미등록</b>은 학교가 그 메뉴의 알레르기 정보를 등록하지 않았다는 뜻입니다. 안전하다는 의미가 아니므로 알레르기가 있다면 급식실에 확인해 주세요.</li>
+        <li>표시가 없어도 학교에서 안내하는 알레르기 유발 식품을 함께 확인해 주세요.</li>
+        <li>급식이 없는 날(주말·휴업일)은 식단이 표시되지 않습니다. 저녁(석식)은 학교가 등록한 경우에만 나옵니다.</li>
+        <li>식단은 나이스에 등록된 정보를 그때그때 불러오므로, 학교가 수정하면 바로 반영됩니다.</li>
+        <li><b>HOT</b>은 그날 식단 중 누구나 좋아할 만한 메뉴(고기구이·튀김·면·분식 등) 한 가지에 붙입니다. 메뉴 이름을 보고 판단한 추정이라 학교가 공식 지정한 표시는 아니며, 그런 메뉴가 없는 날은 표시되지 않습니다.</li>
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">
+  <div class="shell foot__in">
+    <p>오늘의 급식은 전국 고등학교 2,525곳의 점심·저녁 식단과 알레르기 정보를 확인하는 서비스입니다.</p>
+    <p class="foot__meta">학교 정보 2,525곳 나이스 대조 완료 · 식단은 나이스 교육정보 개방 포털 실시간 조회 (구미 21곳은 2026년 전체 식단 내장)</p>
+  </div>
+</footer>
+
+<!-- school picker -->
+<div class="sheet" id="schoolSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet__backdrop" data-close></div>
+  <div class="sheet__panel">
+    <div class="sheet__head">
+      <h2 id="sheetTitle">학교 선택</h2>
+      <button class="icon-btn" id="closeSheet" type="button" aria-label="닫기" data-close>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input type="search" id="schoolSearch" placeholder="학교 이름 또는 초성 (예: 오상고, ㅇㅅㄱ)" aria-label="학교 이름 검색" autocomplete="off" />
+      <button type="button" class="search__clear" id="searchClear" aria-label="검색어 지우기" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="recent" id="recentRow" hidden>
+      <span class="recent__label">최근 본 학교</span>
+      <div class="recent__chips" id="recentChips"></div>
+    </div>
+    <div class="region-chips" id="regionChips" role="group" aria-label="시도 선택"></div>
+    <p class="sheet__meta" id="sheetMeta"></p>
+    <ul class="school-list" id="schoolList" role="listbox" aria-label="전국 고등학교 목록"></ul>
+    <p class="sheet__empty" id="sheetEmpty" hidden>검색 결과가 없습니다. 학교 이름 일부만 입력해 보세요.</p>
+  </div>
+</div>
+
+<script src="./app.js?v=20261211m"></script>
+</body>
+</html>
